@@ -265,19 +265,19 @@ constexpr inline float6_e2m3fn abs(const float6_e2m3fn& a) {
   return float6_e2m3fn::FromRep(a.rep() & 0b0'11'111);
 }
 
-constexpr inline bool(isnan)(const float6_e2m3fn& a) { return false; }
+constexpr inline bool(isnan)(const float6_e2m3fn&) { return false; }
 
 constexpr inline float6_e3m2fn abs(const float6_e3m2fn& a) {
   return float6_e3m2fn::FromRep(a.rep() & 0b0'111'11);
 }
 
-constexpr inline bool(isnan)(const float6_e3m2fn& a) { return false; }
+constexpr inline bool(isnan)(const float6_e3m2fn&) { return false; }
 
 constexpr inline float4_e2m1fn abs(const float4_e2m1fn& a) {
   return float4_e2m1fn::FromRep(a.rep() & 0b0'11'1);
 }
 
-constexpr inline bool(isnan)(const float4_e2m1fn& a) { return false; }
+constexpr inline bool(isnan)(const float4_e2m1fn&) { return false; }
 
 // Define traits required for floating point conversion.
 template <typename T, int E, int M>
@@ -338,6 +338,7 @@ struct Traits<float4_e2m1fn>
 namespace Eigen {
 namespace numext {
 
+#if EIGEN_VERSION_AT_LEAST(3,4,99)
 #define MXFLOAT_EIGEN_SIGNBIT_IMPL(Type)                              \
   template <>                                                         \
   EIGEN_DEVICE_FUNC EIGEN_ALWAYS_INLINE Type signbit(const Type& x) { \
@@ -350,6 +351,7 @@ MXFLOAT_EIGEN_SIGNBIT_IMPL(ml_dtypes::float6_e3m2fn)
 MXFLOAT_EIGEN_SIGNBIT_IMPL(ml_dtypes::float4_e2m1fn)
 
 #undef MXFLOAT_EIGEN_SIGNBIT_IMPL
+#endif
 
 }  // namespace numext
 
