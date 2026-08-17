@@ -16,9 +16,20 @@
 
 cc_library_headers {
     name: "ml_dtypes_headers",
-    export_include_dirs: ["."],
+    export_include_dirs: [
+        ".",
+        "ml_dtypes",
+    ],
+    vendor_available: true,
+    product_available: true,
     host_supported: true,
     sdk_version: "current",
     min_sdk_version: "apex_inherit",
-    apex_available: ["com.android.ondevicepersonalization"],
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.adservices",
+        "com.android.extservices",
+        "com.android.neuralnetworks",
+        "com.android.ondevicepersonalization",
+    ],
 }

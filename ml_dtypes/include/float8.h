@@ -42,6 +42,39 @@ limitations under the License.
 
 #include "Eigen/Core"
 
+#if !EIGEN_VERSION_AT_LEAST(3,4,99)
+namespace Eigen {
+namespace numext {
+template <int Size>
+struct get_integer_by_size {};
+
+template <>
+struct get_integer_by_size<1> {
+  using signed_type = int8_t;
+  using unsigned_type = uint8_t;
+};
+
+template <>
+struct get_integer_by_size<2> {
+  using signed_type = int16_t;
+  using unsigned_type = uint16_t;
+};
+
+template <>
+struct get_integer_by_size<4> {
+  using signed_type = int32_t;
+  using unsigned_type = uint32_t;
+};
+
+template <>
+struct get_integer_by_size<8> {
+  using signed_type = int64_t;
+  using unsigned_type = uint64_t;
+};
+}  // namespace numext
+}  // namespace Eigen
+#endif
+
 namespace ml_dtypes {
 namespace float8_internal {
 
